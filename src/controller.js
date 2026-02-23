@@ -1,0 +1,71 @@
+import { nanoid } from "nanoid";
+import { books } from "./book.js";
+
+export const createBook = (req, res) => {
+  const {
+    name,
+    year,
+    author,
+    summary,
+    publisher,
+    pageCount,
+    readPage,
+    reading,
+  } = req.body;
+
+  if (!name) {
+    return res.status(400).json({
+      status: "fail",
+      message: "Gagal menambahkan buku. Mohon isi nama buku",
+    });
+  }
+
+  if (readPage > pageCount) {
+    return res.status(400).json({
+      status: "fail",
+      message:
+        "Gagal menambahkan buku. readPage tidak boleh lebih besar dari pageCount",
+    });
+  }
+
+  const id = nanoid(16);
+  const insertedAt = new Date().toISOString();
+  const updatedAt = new Date().toISOString();
+
+  const finished = pageCount === readPage ? true : false;
+
+  const createData = {
+    id: id,
+    name: name,
+    year: year,
+    author: author,
+    summary: summary,
+    publisher: publisher,
+    pageCount: pageCount,
+    readPage: readPage,
+    finished: finished,
+    reading: reading,
+    insertedAt: insertedAt,
+    updatedAt: updatedAt,
+  };
+
+  books.push(createData);
+
+  const isSuccess = books.filter((book) => book.id === id).length > 0;
+
+  if (isSuccess) {
+    return res.status(201).json({
+      status: "success",
+      message: "Buku berhasil ditambahkan",
+      data: {
+        bookId: id,
+      },
+    });
+  } else {
+    return res.status(500).json({
+      status: "fail",
+      message: "Buku gagal ditambahkan",
+      data: books,
+    });
+  }
+};
