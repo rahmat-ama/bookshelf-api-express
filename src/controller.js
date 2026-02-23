@@ -88,3 +88,23 @@ export const getAllBooks = (req, res) => {
     },
   });
 };
+
+export const getBookById = (req, res) => {
+  const { id } = req.params;
+
+  const bookData = books.find((book) => book.id === id);
+
+  if (!bookData) {
+    return res.status(404).json({
+      status: "fail",
+      message: "Buku tidak ditemukan",
+    });
+  }
+
+  return res.status(200).json({
+    status: "success",
+    data: {
+      book: bookData,
+    },
+  });
+};
