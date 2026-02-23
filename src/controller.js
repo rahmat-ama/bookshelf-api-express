@@ -69,3 +69,22 @@ export const createBook = (req, res) => {
     });
   }
 };
+
+export const getAllBooks = (req, res) => {
+  const filteredBooks = books.map((book) => {
+    const filteredBook = {
+      id: book.id,
+      name: book.name,
+      publisher: book.publisher,
+    };
+
+    return filteredBook;
+  });
+
+  res.status(200).json({
+    status: "success",
+    data: {
+      books: filteredBooks,
+    },
+  });
+};
