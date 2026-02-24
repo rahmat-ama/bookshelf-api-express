@@ -1,6 +1,7 @@
 import express from "express";
 import {
   createBook,
+  deleteBook,
   getAllBooks,
   getBookById,
   updateBook,
@@ -15,5 +16,7 @@ router.get("/", getAllBooks);
 router.get("/:id", getBookById);
 
 router.put("/:id", updateBook);
+
+router.delete("/:id", deleteBook);
 
 export default router;

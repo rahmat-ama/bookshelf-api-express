@@ -163,3 +163,32 @@ export const updateBook = (req, res) => {
     message: "Buku berhasil diperbarui",
   });
 };
+
+export const deleteBook = (req, res) => {
+  const { id } = req.params;
+
+  const book = books.find((book) => book.id === id);
+
+  if (!book) {
+    return res.status(404).json({
+      status: "fail",
+      message: "Buku gagal dihapus. Id tidak ditemukan",
+    });
+  }
+
+  books.splice(id, 1);
+
+  const isDeleted = books.find((book) => book.id === id);
+
+  if (!isDeleted) {
+    return res.status(200).json({
+      status: "success",
+      message: "Buku berhasil dihapus",
+    });
+  }
+
+  return res.status(500).json({
+    status: "fail",
+    message: "Buku gagal dihapus. Server error",
+  });
+};
