@@ -71,7 +71,29 @@ export const createBook = (req, res) => {
 };
 
 export const getAllBooks = (req, res) => {
-  const filteredBooks = books.map((book) => {
+  const { name, reading, finished } = req.query;
+
+  let booksQuery = books;
+
+  if (name) {
+    booksQuery = booksQuery.filter((book) =>
+      book.name.toLowerCase().includes(name.toLowerCase()),
+    );
+  }
+
+  if (reading === "1") {
+    booksQuery = booksQuery.filter((book) => book.reading === true);
+  } else if (reading === "0") {
+    booksQuery = booksQuery.filter((book) => book.reading === false);
+  }
+
+  if (finished === "1") {
+    booksQuery = booksQuery.filter((book) => book.finished === true);
+  } else if (finished === "0") {
+    booksQuery = booksQuery.filter((book) => book.finished === false);
+  }
+
+  const filteredBooks = booksQuery.map((book) => {
     const filteredBook = {
       id: book.id,
       name: book.name,
