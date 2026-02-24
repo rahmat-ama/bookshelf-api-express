@@ -108,3 +108,58 @@ export const getBookById = (req, res) => {
     },
   });
 };
+
+export const updateBook = (req, res) => {
+  const { id } = req.params;
+  const {
+    name,
+    year,
+    author,
+    summary,
+    publisher,
+    pageCount,
+    readPage,
+    reading,
+  } = req.body;
+
+  const bookId = books.findIndex((book) => book.id === id);
+
+  if (bookId < 0) {
+    return res.status(404).json({
+      status: "fail",
+      message: "Gagal memperbarui buku. Id tidak ditemukan",
+    });
+  }
+
+  if (!name) {
+    return res.status(400).json({
+      status: "fail",
+      message: "Gagal memperbarui buku. Mohon isi nama buku",
+    });
+  }
+
+  if (readPage > pageCount) {
+    return res.status(400).json({
+      status: "fail",
+      message:
+        "Gagal memperbarui buku. readPage tidak boleh lebih besar dari pageCount",
+    });
+  }
+
+  books[bookId] = {
+    ...books[bookId],
+    name,
+    year,
+    author,
+    summary,
+    publisher,
+    pageCount,
+    readPage,
+    reading,
+  };
+
+  return res.status(200).json({
+    status: "success",
+    message: "Buku berhasil diperbarui",
+  });
+};
